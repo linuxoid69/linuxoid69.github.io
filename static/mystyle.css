@@ -1,47 +1,395 @@
-@media (max-width: 428px) {
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f4f9;
-        color: #333;
-        margin: 0;
-        padding: 20px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        text-align: center;
-    }
+/* ============================================================
+   Rustam Tagaev — визитка DevOps-инженера.
+   Тёмная тема по умолчанию, светлая — через [data-theme="light"].
+   Без сборки, без внешних зависимостей.
+   ============================================================ */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #070b14;
+
+    /* Декоративные свечения и сетка фона */
+    --glow-1: rgba(34, 211, 238, 0.16);
+    --glow-2: rgba(45, 212, 191, 0.12);
+    --glow-3: rgba(59, 130, 246, 0.10);
+    --grid-line: rgba(148, 163, 184, 0.05);
+
+    /* Стеклянная карточка */
+    --card-bg: rgba(15, 23, 42, 0.55);
+    --card-border: rgba(148, 197, 253, 0.14);
+    --card-shadow: 0 32px 64px -24px rgba(2, 6, 23, 0.85);
+
+    /* Текст */
+    --text: #dce5f2;
+    --text-muted: #94a3b8;
+
+    /* Акцент */
+    --accent: #22d3ee;
+    --accent-2: #2dd4bf;
+    --accent-soft: rgba(34, 211, 238, 0.12);
+    --accent-ring: rgba(34, 211, 238, 0.45);
+    --accent-glow: rgba(34, 211, 238, 0.30);
+
+    /* Кнопки-пилюли */
+    --pill-bg: rgba(148, 163, 184, 0.06);
+    --pill-border: rgba(148, 163, 184, 0.20);
+    --pill-text: var(--text);
+
+    /* Кнопка темы */
+    --toggle-bg: rgba(15, 23, 42, 0.55);
+    --toggle-border: rgba(148, 197, 253, 0.18);
+
+    /* Градиент имени */
+    --name-from: #e6f6ff;
+    --name-to: #22d3ee;
 }
 
-#avatar {
-    width: 250px;
-    height: 250px;
-    border-radius: 50%;
-    margin-bottom: 30px;
-    box-shadow: 0 24px 38px rgb(12, 112, 162);
+[data-theme="light"] {
+    color-scheme: light;
+
+    --bg: #eef2f7;
+
+    --glow-1: rgba(34, 211, 238, 0.22);
+    --glow-2: rgba(45, 212, 191, 0.16);
+    --glow-3: rgba(59, 130, 246, 0.10);
+    --grid-line: rgba(71, 85, 105, 0.06);
+
+    --card-bg: rgba(255, 255, 255, 0.66);
+    --card-border: rgba(15, 23, 42, 0.08);
+    --card-shadow: 0 24px 48px -20px rgba(15, 23, 42, 0.22);
+
+    --text: #0f172a;
+    --text-muted: #55647a;
+
+    --accent: #0891b2;
+    --accent-2: #0d9488;
+    --accent-soft: rgba(8, 145, 178, 0.10);
+    --accent-ring: rgba(8, 145, 178, 0.40);
+    --accent-glow: rgba(8, 145, 178, 0.22);
+
+    --pill-bg: rgba(15, 23, 42, 0.04);
+    --pill-border: rgba(15, 23, 42, 0.12);
+
+    --toggle-bg: rgba(255, 255, 255, 0.7);
+    --toggle-border: rgba(15, 23, 42, 0.12);
+
+    --name-from: #0f172a;
+    --name-to: #0891b2;
 }
 
-.container {
-    max-width: 600px;
-    background-color: #fff;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+/* Плавные переходы цветов только в момент переключения темы,
+   чтобы не «плыло» при первой загрузке. */
+html.theming *,
+html.theming *::before,
+html.theming *::after {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease,
+        box-shadow 0.3s ease, fill 0.3s ease !important;
 }
 
-h1 {
-    font-size: 2.5em;
-    margin-bottom: 20px;
-    color: #2c3e50;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
-p {
-    font-size: 1.2em;
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 4vw, 3rem);
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+        "Noto Sans", sans-serif;
+    font-size: clamp(1rem, 0.35vw + 0.92rem, 1.05rem);
     line-height: 1.6;
-    margin-bottom: 20px;
+    color: var(--text);
+    text-align: center;
+
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(60% 50% at 50% 0%, var(--glow-1), transparent 70%),
+        radial-gradient(45% 40% at 12% 88%, var(--glow-2), transparent 70%),
+        radial-gradient(40% 35% at 88% 90%, var(--glow-3), transparent 70%),
+        repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 64px),
+        repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 64px);
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+    background-attachment: fixed;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* ============ Карточка ============ */
+
+main.card {
+    width: 100%;
+    max-width: 720px;
+    padding: clamp(1.75rem, 6vw, 3.5rem);
+
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: clamp(20px, 4vw, 28px);
+    box-shadow: var(--card-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+
+    animation: fade-up 0.6s ease-out both;
+}
+
+/* ============ Аватар ============ */
+
+.avatar {
+    display: block;
+    width: clamp(132px, 26vw, 180px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto clamp(1rem, 3vw, 1.5rem);
+    object-fit: cover;
+    border-radius: 50%;
+
+    border: 3px solid transparent;
+    background:
+        linear-gradient(var(--bg), var(--bg)) padding-box,
+        linear-gradient(135deg, var(--accent), var(--accent-2)) border-box;
+    box-shadow: 0 0 0 1px var(--accent-ring), 0 12px 38px -8px var(--accent-glow);
+
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    animation: fade-up 0.6s ease-out 0.1s both;
+}
+
+.avatar:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 1px var(--accent-ring), 0 16px 48px -6px var(--accent-glow);
+}
+
+/* ============ Типографика ============ */
+
+.name {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+
+    background-image: linear-gradient(120deg, var(--name-from) 10%, var(--name-to) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.role {
+    margin: 0.4em 0 0;
+    font-size: clamp(0.85rem, 1.4vw, 0.95rem);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.about {
+    margin-top: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.greeting {
+    margin: 0 0 0.75em;
+    font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.about p {
+    margin: 0 0 0.85em;
+    color: var(--text-muted);
+    text-wrap: pretty;
+}
+
+.about p:last-child {
+    margin-bottom: 0;
 }
 
 .highlight {
-    color: #e74c3c;
-    font-weight: bold;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ============ Ссылки-пилюли ============ */
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(0.5rem, 1.6vw, 0.75rem);
+    margin: clamp(1.5rem, 4vw, 2.25rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.links li {
+    display: flex;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.05rem;
+
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--pill-text);
+    text-decoration: none;
+    white-space: nowrap;
+
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
+    border-radius: 999px;
+    transition: transform 0.2s ease, border-color 0.25s ease, background-color 0.25s ease,
+        box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.pill-icon {
+    width: 1.15em;
+    height: 1.15em;
+    flex: 0 0 auto;
+    fill: currentColor;
+}
+
+.pill:hover,
+.pill:focus-visible {
+    transform: translateY(-2px);
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent-ring);
+    box-shadow: 0 8px 24px -10px var(--accent-glow);
+}
+
+.pill:active {
+    transform: translateY(0);
+}
+
+.pill-primary {
+    color: var(--accent);
+    border-color: var(--accent-ring);
+    background: var(--accent-soft);
+}
+
+.pill-primary:hover,
+.pill-primary:focus-visible {
+    color: var(--bg);
+    background: var(--accent);
+}
+
+/* Доступный фокус */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ============ Кнопка темы ============ */
+
+#theme-toggle {
+    position: fixed;
+    top: clamp(0.75rem, 2vw, 1.25rem);
+    right: clamp(0.75rem, 2vw, 1.25rem);
+    z-index: 10;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(40px, 5vw, 44px);
+    height: clamp(40px, 5vw, 44px);
+    padding: 0;
+
+    color: var(--text);
+    cursor: pointer;
+    background: var(--toggle-bg);
+    border: 1px solid var(--toggle-border);
+    border-radius: 50%;
+    box-shadow: 0 8px 24px -12px rgba(2, 6, 23, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    transition: transform 0.2s ease, color 0.25s ease, border-color 0.25s ease,
+        background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#theme-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent-ring);
+    transform: translateY(-1px) scale(1.05);
+    box-shadow: 0 10px 28px -10px var(--accent-glow);
+}
+
+#theme-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* В тёмной теме показываем солнце (переход в светлую), в светлой — луну. */
+#theme-toggle .icon-moon {
+    display: none;
+}
+
+[data-theme="light"] #theme-toggle .icon-sun {
+    display: none;
+}
+
+[data-theme="light"] #theme-toggle .icon-moon {
+    display: block;
+}
+
+/* ============ Анимация появления ============ */
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+
+    .card,
+    .avatar {
+        animation: none;
+    }
+}
+
+/* ============ Мелкие экраны ============ */
+
+@media (max-width: 360px) {
+    .pill {
+        padding: 0.55rem 0.85rem;
+        font-size: 0.86rem;
+    }
+
+    body {
+        padding: 0.75rem;
+    }
 }

@@ -1,58 +1,125 @@
-<!DOCTYPE>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My-itclub</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <title>Rustam Tagaev — DevOps Engineer</title>
+    <meta name="description"
+          content="Личная страница-визитка Рустама Тагаева, DevOps-инженера: GitHub, Docker Hub, ArtifactHub, LinkedIn, Codewars и резюме.">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Rustam Tagaev — DevOps Engineer">
+    <meta property="og:description"
+          content="DevOps-инженер: Kubernetes, Helm, CI/CD. Ссылки на профили и резюме.">
+    <meta property="og:image" content="https://linuxoid69.github.io/images/photo.jpeg">
+    <meta property="og:url" content="https://linuxoid69.github.io/">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary">
+
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b14">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef2f7">
+
+    <link rel="icon"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23070b14'/><text x='32' y='45' font-family='system-ui, sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%2322d3ee'>RT</text></svg>">
+
+    <!-- Тема применяется до отрисовки CSS, чтобы не было вспышки светлого фона. -->
+    <script src="./static/theme.js"></script>
     <link rel="stylesheet" href="./static/mystyle.css">
 </head>
 
-<body style="background-color: rgb(12, 112, 162);">
+<body>
+    <button id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+    </button>
 
-    <div class="container text-center">
-        <div class="row row-cols-1">
-            <div class="col">
-                <h1>Rustam Tagaev</h1>
-                <img id="avatar" width="150px" height="150px" src="./images/photo.jpeg" alt="I am"
-                class="rounded-circle img-fluid mt-4 border">
-                <h1>DevOps Engineer</h1>
-                <div class="container">
-                    <h1>Всем привет!</h1>
-                    <p>Меня зовут <span class="highlight">Рустам</span>, и я обожаю учиться и открывать для себя что то новое.</p>
-                    <p>Я верю, что смысл жизни — в непрерывном развитии, в поиске знаний и открытий каждый день.<br>
-                    Мы здесь, чтобы познавать этот мир во всей его многогранности, каким бы он ни был.</p>
-                    <p>Убежден, что каждый из нас обладает силой создавать свою собственную реальность.<br>
-                    Пусть она будет прекрасной — для вас и для тех, кто рядом!</p>
-                </div>
+    <main class="card">
+        <img class="avatar" src="./images/photo.jpeg" alt="Rustam Tagaev" width="180" height="180">
 
-                <a href="https://hub.docker.com/u/linuxoid69">
-                    <img alt="docker profile" src="https://img.shields.io/badge/docker_hub-linuxoid69-blue">
+        <h1 class="name">Rustam Tagaev</h1>
+        <p class="role">DevOps Engineer</p>
+
+        <section class="about">
+            <h2 class="greeting">Всем привет!</h2>
+            <p>Меня зовут <strong class="highlight">Рустам</strong>, и я обожаю учиться и открывать для себя что то
+                новое.</p>
+            <p>Я верю, что смысл жизни — в непрерывном развитии, в поиске знаний и открытий каждый день.<br>
+                Мы здесь, чтобы познавать этот мир во всей его многогранности, каким бы он ни был.</p>
+            <p>Убежден, что каждый из нас обладает силой создавать свою собственную реальность.<br>
+                Пусть она будет прекрасной — для вас и для тех, кто рядом!</p>
+        </section>
+
+        <ul class="links">
+            <li>
+                <a class="pill" href="https://github.com/linuxoid69" target="_blank" rel="noopener">
+                    <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.44 0 1.76-.015 3.175-.015 3.601 0 .345.21.75.825.565C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+                    </svg>
+                    <span>GitHub</span>
                 </a>
-                <a href="https://github.com/linuxoid69">
-                    <img alt="github account" src="https://img.shields.io/badge/github-linuxoid69-blue">
+            </li>
+            <li>
+                <a class="pill" href="https://hub.docker.com/u/linuxoid69" target="_blank" rel="noopener">
+                    <!-- Кит + 9 контейнеров: геометрия из rect-ов, чтобы не тащить гигантский path -->
+                    <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                        <rect x="10" y="3.2" width="2.35" height="1.85" rx=".3"></rect>
+                        <rect x="12.7" y="3.2" width="2.35" height="1.85" rx=".3"></rect>
+                        <rect x="7.3" y="5.4" width="2.35" height="1.85" rx=".3"></rect>
+                        <rect x="10" y="5.4" width="2.35" height="1.85" rx=".3"></rect>
+                        <rect x="12.7" y="5.4" width="2.35" height="1.85" rx=".3"></rect>
+                        <rect x="4.6" y="7.6" width="2.35" height="1.85" rx=".3"></rect>
+                        <rect x="7.3" y="7.6" width="2.35" height="1.85" rx=".3"></rect>
+                        <rect x="10" y="7.6" width="2.35" height="1.85" rx=".3"></rect>
+                        <rect x="12.7" y="7.6" width="2.35" height="1.85" rx=".3"></rect>
+                        <path d="M2.8 9.8h16.6c1.6 0 2.9 1.3 2.9 2.9 0 2.5-2 4.5-4.5 4.5h-1.2c-.6 0-1.2.2-1.6.6-1.5 1.4-3.5 2.2-5.6 2.2-3.6 0-6.7-2.5-7.6-6l-.2-.8c-.4-1.7.3-3.4 1.2-3.4z"></path>
+                    </svg>
+                    <span>Docker Hub</span>
                 </a>
-                <a href="https://artifacthub.io/packages/search?user=linuxoid69&sort=relevance&page=1">
-                    <img src="https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/linuxoid69"
-                        alt="artifacthub.io">
+            </li>
+            <li>
+                <a class="pill" href="https://artifacthub.io/packages/search?user=linuxoid69&amp;sort=relevance&amp;page=1"
+                   target="_blank" rel="noopener">
+                    <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                        <path d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2zm0 2.3 6.4 3.2L12 10.7 5.6 7.5 12 4.3zM5 9.2l6 3v7.4l-6-3V9.2zm8 10.4v-7.4l6-3v7.4l-6 3z"></path>
+                    </svg>
+                    <span>ArtifactHub</span>
                 </a>
-                <a href="https://www.linkedin.com/in/rustam-tagaev-260426a9/">
-                    <img alt="linkedin" src="https://img.shields.io/badge/linkedIn-I'm-yellow">
+            </li>
+            <li>
+                <a class="pill" href="https://www.linkedin.com/in/rustam-tagaev-260426a9/" target="_blank"
+                   rel="noopener">
+                    <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"></path>
+                    </svg>
+                    <span>LinkedIn</span>
                 </a>
-                <a href="https://www.codewars.com/users/linuxoid69">
-                    <img alt="linkedin" src="https://www.codewars.com/users/linuxoid69/badges/micro">
-                </a><br>
-                <a href="https://linuxoid69.github.io/resources/job/RustamTagaevDevops.pdf">
-                    <img alt="Resume" src="https://img.shields.io/badge/My_Resume-red">
+            </li>
+            <li>
+                <a class="pill" href="https://www.codewars.com/users/linuxoid69" target="_blank" rel="noopener">
+                    <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                        <path d="M8.7 15.9 4.8 12l3.9-3.9-1.4-1.4L2 12l5.3 5.3 1.4-1.4zm6.6 0 3.9-3.9-3.9-3.9 1.4-1.4L22 12l-5.3 5.3-1.4-1.4z"></path>
+                    </svg>
+                    <span>Codewars</span>
                 </a>
-            </div>
-        </div>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"></script>
+            </li>
+            <li>
+                <a class="pill pill-primary" href="./resources/job/RustamTagaevDevops.pdf" target="_blank"
+                   rel="noopener">
+                    <svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2.3L17.7 8H14V4.3zM6 10.8h12v1.7H6v-1.7zm0 3.5h12v1.7H6v-1.7zm0 3.5h8v1.7H6v-1.7z"></path>
+                    </svg>
+                    <span>Resume (PDF)</span>
+                </a>
+            </li>
+        </ul>
+    </main>
 </body>
 
 </html>
